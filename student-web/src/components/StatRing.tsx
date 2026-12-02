@@ -93,7 +93,7 @@ export function StatRing({ me, wide }: { me: Me; wide: boolean }) {
       mesh: mesh("#5A3B00", "#8A6200", "#2A1A00", "#5A3600", "#FFC23D", 0.25, 0.3, 0.5) },
   ];
   if (next) {
-    const pct = Math.round((100 * (next.points_cost - next.short)) / next.points_cost);
+    const pct = Math.max(0, Math.min(100, Math.round((100 * (next.points_cost - next.short)) / next.points_cost)));   // a negative balance reads 0%, not -13300%
     cards.push({ title: `${next.name}\n${num(next.points_cost)} points`, value: String(next.can_redeem ? 100 : pct), unit: "%", detail: "slider",
       labels: ["0", num(next.points_cost)], footer: next.can_redeem ? "Ready, ask at the stall" : `${num(next.short)} more to go`,
       numeral: ["#FFFFFF", "#FFD27A"], accent: "#FFC23D", glow: next.can_redeem ? "#FFC23D" : "#E3110B",

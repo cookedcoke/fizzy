@@ -38,6 +38,12 @@ export function Home({ me, reload, onOut }: { me: Me; reload: () => void; onOut:
     <span className={me.member.tier === "black"
       ? "whitespace-nowrap rounded-full bg-[#151515] px-2.5 py-1 text-[12.5px] font-semibold tracking-wide text-[#E9E9EC] ring-1 ring-[#E41E2B]/70 dark:bg-[#E9E9EC] dark:text-[#151515]"
       : "whitespace-nowrap rounded-full bg-[#E41E2B] px-2.5 py-1 text-[12.5px] font-semibold tracking-wide text-white"}><span className="max-[400px]:hidden">{me.member.name}</span><span className="min-[401px]:hidden">{me.member.tier === "black" ? "Black" : "Red"}</span></span>);
+  // what needs them now comes first, at the top of the main column: a poster just scanned, a tab to pay, a message
+  const now = (scanned || urgent || me.note) && <div className="mb-7">
+    {scanned && <><ScanResultCard r={scanned} />{cards}</>}
+    {urgent && <TabCard t={t} />}
+    {me.note && !scanned && <div role="status" className="mt-3 rounded-[14px] bg-red-solid px-3.5 py-2.5 text-[14px] font-medium text-white">{me.note.message}</div>}
+  </div>;
   const out = async () => { await api.logout(); onOut(); };
   return (
     <>
@@ -46,16 +52,12 @@ export function Home({ me, reload, onOut }: { me: Me; reload: () => void; onOut:
         <BlurFade direction="up" offset={10}>
           <h1 className="mt-2 mb-4 text-[32px] leading-tight font-extrabold">{greeting()} <span className="text-red">{me.first}</span></h1>
         </BlurFade>
-        {/* what needs them now comes first: a poster just scanned, a tab to pay, a message, what's on */}
-        <div className="md:max-w-[calc(100%-388px)]">
-          {scanned && <><ScanResultCard r={scanned} />{cards}</>}
-          {urgent && <TabCard t={t} />}
-          {me.note && !scanned && <div role="status" className="mb-3 rounded-[14px] bg-red-solid px-3.5 py-2.5 text-[14px] font-medium text-white">{me.note.message}</div>}
-        </div>
+        {!wide && now}
         {!wide && <BlurFade delay={.05} direction="up" offset={10}>{card}<StatRing me={me} wide={false} /></BlurFade>}
         {!wide && whatsOn}
         <div className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:gap-7">
           <div>
+            {wide && now}
             {wide && <BlurFade delay={.05} direction="up" offset={10}>{card}<StatRing me={me} wide /></BlurFade>}
             {wide && whatsOn}
             {!scanned && cards}
