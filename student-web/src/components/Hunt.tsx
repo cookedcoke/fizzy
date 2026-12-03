@@ -1,3 +1,4 @@
+import { PosterScanner } from "@/components/PosterScanner";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -76,11 +77,13 @@ export function Stops({ steps, just }: { steps: Step[]; just?: string | null }) 
 }
 
 export function NextPoster() {
-  return (
+  return (<>
     <p className="mt-3.5 flex items-center gap-3 rounded-[14px] bg-sun-wash px-3.5 py-3 text-[14px] text-sun-ink">
       <span className="grid size-10 flex-none place-items-center rounded-full bg-sun text-[#3D2800]"><KindIcon kind="camera" className="size-5" /></span>
       <span><b>Scan the next poster.</b> Open your camera and point it at the code. You can scan in the My CCC app too.</span>
     </p>
+    <PosterScanner className="mt-2.5" label="Camera opens an App Clip? Scan here" />
+    </>
   );
 }
 

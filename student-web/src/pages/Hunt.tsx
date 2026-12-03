@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, Section } from "@/components/ui/card";
 import { TopBar } from "@/components/TopBar";
 import { KindIcon } from "@/components/Icon";
+import { PosterScanner } from "@/components/PosterScanner";
 import { NextPoster, Progress, RunPanel, ScanResultCard, Stops } from "@/components/Hunt";
 
 /** A hunt played without signing in: what this phone has found, and the claim code once finished. */
@@ -20,6 +21,7 @@ export function GuestHunt({ cards, result, reload }: { cards: GuestCard[]; resul
             <span className="grid size-11 flex-none place-items-center rounded-full bg-sun text-[#3D2800]"><KindIcon kind="camera" className="size-5" /></span>
             <p className="text-[14px]"><b>Find a hunt poster to start.</b> Open your phone's camera and point it at the code on a hunt poster.</p>
           </Card>)}
+        {!cards.length && <PosterScanner className="mt-3" label="Scan a poster here" />}
         <p className="mx-auto mt-7 max-w-[380px] text-center text-[13px] text-muted">This is kept in this browser, so scan every code with the same phone.{" "}
           <a href={home} className="font-semibold text-red-deep">Sign in here</a> and what you've found moves to your account.</p>
       </main>
